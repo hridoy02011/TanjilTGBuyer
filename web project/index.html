@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hridoy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="copy-notification" id="copyNotification">কপি হয়েছে!</div>
+    
+    <div class="container">
+        <header>
+            <a href="https://t.me/tanjiltgbuyer1" target="_blank"><img src="logo.jpg" alt="" class="logo-header"></a>
+            <h1 style="margin-top: 1rem;">নাম্বার ও জিমেইল ম্যানেজমেন্ট সিস্টেম</h1>
+            <p class="description">নাম্বার এবং জিমেইল আপলোড করুন, কাট আউট ও কপি করুন সহজেই</p>
+        </header>
+        
+        <div class="upload-section">
+            <div class="upload-box">
+                <h2>নাম্বার আপলোড</h2>
+                <div class="file-upload">
+                    <label for="numberFile" class="file-upload-label">
+                        <div>📁 ফাইল নির্বাচন করুন</div>
+                        <input type="file" id="numberFile" accept=".txt,.csv" style="display: none;">
+                    </label>
+                </div>
+                <p style="text-align: center; margin: 10px 0;">অথবা</p>
+                <textarea class="paste-area" id="numberPaste" placeholder="নাম্বারগুলো এখানে পেস্ট করুন... প্রতিটি নাম্বার নতুন লাইনে"></textarea>
+                <button class="btn" id="uploadNumbers">নাম্বার আপলোড করুন</button>
+                <div id="numberStatus" class="status"></div>
+            </div>
+            
+            <div class="upload-box">
+                <h2>জিমেইল আপলোড</h2>
+                <div class="file-upload">
+                    <label for="emailFile" class="file-upload-label">
+                        <div>📁 ফাইল নির্বাচন করুন</div>
+                        <input type="file" id="emailFile" accept=".txt,.csv" style="display: none;">
+                    </label>
+                </div>
+                <p style="text-align: center; margin: 10px 0;">অথবা</p>
+                <textarea class="paste-area" id="emailPaste" placeholder="জিমেইলগুলো এখানে পেস্ট করুন... প্রতিটি জিমেইল নতুন লাইনে"></textarea>
+                <button class="btn" id="uploadEmails">জিমেইল আপলোড করুন</button>
+                <div id="emailStatus" class="status"></div>
+            </div>
+        </div>
+        
+        <div class="count-section">
+            <div class="count-box">
+                <h3>বর্তমান নাম্বার</h3>
+                <div class="count-value" id="numbersCount">0</div>
+            </div>
+            
+            <div class="count-box">
+                <h3>বর্তমান জিমেইল</h3>
+                <div class="count-value" id="emailsCount">0</div>
+            </div>
+        </div>
+        
+        <div class="cut-section">
+            <div class="cut-box">
+                <h2>নাম্বার</h2>
+                <button class="btn btn-secondary" id="cutNumberBtn">নাম্বার কপি করুন</button>
+                <div class="result">
+                    <div id="cutNumberResult" class="result-value">কোন নাম্বার কাটা হয়নি</div>
+                </div>
+            </div>
+            
+            <div class="cut-box">
+                <h2>জিমেইল</h2>
+                <button class="btn btn-secondary" id="cutEmailBtn">জিমেইল কপি করুন</button>
+                <div class="result">
+                    <div id="cutEmailResult" class="result-value">কোন জিমেইল কাটা হয়নি</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions" style="float: right; border: dashed 2px #6a11cb;">
+            <h2>WEBSITE OWNER</h2>
+            <ol> 
+                <i class="fa-brands fa-telegram fa-beat-fade" style="color: #74C0FC; font-size: 3.5rem; padding: 1rem; align-content: center;"></i>
+                <a href="https://t.me/tanjiltgbuyer1" style="text-decoration: none;" target="_blank"><li style="font-weight: bold; font-size: 20px; font-variant: small-caps; color: #2575fc; list-style: none;">Tanjil TG Buyer</li></a> 
+            </ol>
+        </div>
+        <div class="instructions">
+            <h2>ব্যবহার বিধি</h2>
+            <ol>
+                <li>নাম্বার বা জিমেইল আপলোড করতে পারেন ফাইল আপলোড করে অথবা টেক্সট পেস্ট করে</li>
+                <li>ফাইলটি TXT বা CSV ফরমেটে, যেখানে প্রতিটি লাইনে একটি করে নাম্বার বা জিমেইল থাকবে</li>
+                <li>আপলোড, কপি বাটন ক্লিক করে একটি করে নাম্বার বা জিমেইল নিতে পারবেন</li>
+                <li>কপি করা আইটেমটি উপরে দেখানো হবে এবং সিস্টেম থেকে সরিয়ে দেওয়া হবে</li> 
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize arrays
+            let numbers = [];
+            let emails = [];
+            
+            // Get DOM elements
+            const numberFile = document.getElementById('numberFile');
+            const emailFile = document.getElementById('emailFile');
+            const numberPaste = document.getElementById('numberPaste');
+            const emailPaste = document.getElementById('emailPaste');
+            const uploadNumbersBtn = document.getElementById('uploadNumbers');
+            const uploadEmailsBtn = document.getElementById('uploadEmails');
+            const cutNumberBtn = document.getElementById('cutNumberBtn');
+            const cutEmailBtn = document.getElementById('cutEmailBtn');
+            const numbersCount = document.getElementById('numbersCount');
+            const emailsCount = document.getElementById('emailsCount');
+            const cutNumberResult = document.getElementById('cutNumberResult');
+            const cutEmailResult = document.getElementById('cutEmailResult');
+            const numberStatus = document.getElementById('numberStatus');
+            const emailStatus = document.getElementById('emailStatus');
+            const copyNotification = document.getElementById('copyNotification');
+            
+            // Function to show copy notification
+            function showCopyNotification() {
+                copyNotification.classList.add('show');
+                setTimeout(() => {
+                    copyNotification.classList.remove('show');
+                }, 2000);
+            }
+            
+            // Function to copy text to clipboard
+            function copyToClipboard(text) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopyNotification();
+                }).catch(err => {
+                    console.error('কপি করতে সমস্যা হয়েছে: ', err);
+                });
+            }
+            
+            // Update counts display
+            function updateCounts() {
+                numbersCount.textContent = numbers.length;
+                emailsCount.textContent = emails.length;
+            }
+            
+            // Handle number file upload
+            numberFile.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    numberPaste.value = e.target.result;
+                };
+                reader.readAsText(file);
+            });
+            
+            // Handle email file upload
+            emailFile.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    emailPaste.value = e.target.result;
+                };
+                reader.readAsText(file);
+            });
+            
+            // Upload numbers
+            uploadNumbersBtn.addEventListener('click', function() {
+                const content = numberPaste.value.trim();
+                if (!content) {
+                    numberStatus.textContent = 'দয়া করে কিছু নাম্বার পেস্ট করুন বা ফাইল আপলোড করুন';
+                    numberStatus.className = 'status error';
+                    return;
+                }
+                
+                numbers = content.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0);
+                
+                numberStatus.textContent = `সফলভাবে ${numbers.length}টি নাম্বার আপলোড হয়েছে`;
+                numberStatus.className = 'status success';
+                numberPaste.value = '';
+                numberFile.value = '';
+                updateCounts();
+            });
+            
+            // Upload emails
+            uploadEmailsBtn.addEventListener('click', function() {
+                const content = emailPaste.value.trim();
+                if (!content) {
+                    emailStatus.textContent = 'দয়া করে কিছু জিমেইল পেস্ট করুন বা ফাইল আপলোড করুন';
+                    emailStatus.className = 'status error';
+                    return;
+                }
+                
+                emails = content.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0);
+                
+                emailStatus.textContent = `সফলভাবে ${emails.length}টি জিমেইল আপলোড হয়েছে`;
+                emailStatus.className = 'status success';
+                emailPaste.value = '';
+                emailFile.value = '';
+                updateCounts();
+            });
+            
+            // Cut and copy number
+            cutNumberBtn.addEventListener('click', function() {
+                if (numbers.length === 0) {
+                    cutNumberResult.textContent = 'কোন নাম্বার নেই';
+                    return;
+                }
+                
+                const cutNumber = numbers.shift();
+                cutNumberResult.textContent = cutNumber;
+                updateCounts();
+                
+                // Copy to clipboard
+                copyToClipboard(cutNumber);
+                
+                numberStatus.textContent = `একটি নাম্বার কাট ও কপি করা হয়েছে, বাকি: ${numbers.length}`;
+                numberStatus.className = 'status success';
+            });
+            
+            // Cut and copy email
+            cutEmailBtn.addEventListener('click', function() {
+                if (emails.length === 0) {
+                    cutEmailResult.textContent = 'কোন জিমেইল নেই';
+                    return;
+                }
+                
+                const cutEmail = emails.shift();
+                cutEmailResult.textContent = cutEmail;
+                updateCounts();
+                
+                // Copy to clipboard
+                copyToClipboard(cutEmail);
+                
+                emailStatus.textContent = `একটি জিমেইল কাট ও কপি করা হয়েছে, বাকি: ${emails.length}`;
+                emailStatus.className = 'status success';
+            });
+            
+            // Initialize counts
+            updateCounts();
+        });
+    </script>
+</body>
+</html>
